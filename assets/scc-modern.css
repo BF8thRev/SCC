@@ -286,3 +286,101 @@ input:focus-visible {
 .fl-node-89a7em10j4bz .fl-separator { border-top-width: 0 !important; height: 0 !important; margin: 0 !important; }
 .fl-node-89a7em10j4bz .fl-module { margin-top: 8px !important; margin-bottom: 8px !important; }
 .fl-node-89a7em10j4bz .fl-row-content-wrap { padding-top: 40px !important; padding-bottom: 40px !important; }
+
+/* ======================================================================
+   Homepage polish
+   ====================================================================== */
+
+/* Hero slider row: remove the empty spacer under the slider */
+.fl-node-t1lu8a9wqr67 .fl-module-separator { margin: 0 !important; }
+.fl-node-t1lu8a9wqr67 .fl-separator { border-top-width: 0 !important; }
+
+/* Brand cards row: tighter space above and below the three cards */
+.fl-node-a18sce6nk7rh .fl-module-separator { margin: 0 !important; }
+.fl-node-a18sce6nk7rh .fl-separator { border-top-width: 36px !important; }
+
+/* Space before the sign-up form */
+.fl-node-ne4u13j67koy .fl-module-separator:first-child { margin: 0 !important; }
+.fl-node-ne4u13j67koy .fl-separator { border-top-width: 28px !important; }
+
+/* "Our Mission": logo and text vertically centred, softer background */
+.fl-node-89a7em10j4bz { position: relative; }
+.fl-node-89a7em10j4bz::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+}
+.fl-node-89a7em10j4bz .fl-row-content-wrap { position: relative; }
+.fl-node-89a7em10j4bz .fl-col-group { display: flex; align-items: center; }
+.fl-node-89a7em10j4bz .fl-col-group .fl-col { float: none; }
+.fl-node-89a7em10j4bz h2 { font-size: clamp(28px, 3.2vw, 38px) !important; }
+.fl-node-89a7em10j4bz .fl-rich-text { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Sign-up form ---------- */
+.formkit-form .formkit-guarantee,
+.formkit-form .formkit-guarantee p {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  color: var(--scc-muted) !important;
+}
+.formkit-form .formkit-guarantee a {
+  color: var(--scc-blue) !important;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.formkit-form .formkit-powered-by-convertkit-container { margin-top: 16px; }
+
+/* ---------- Scroll fade-in (see scc-modern.js) ---------- */
+.scc-js .scc-reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+.scc-js .scc-reveal.is-in { opacity: 1; translate: 0 0; }
+@media print { .scc-js .scc-reveal { opacity: 1; translate: none; } }
+
+/* ======================================================================
+   Inner pages
+   ====================================================================== */
+
+/* About Us: shorter hero and closing image */
+.fl-node-mkqztyuw7df2 .fl-row-content-wrap { min-height: min(440px, 52vh) !important; }
+.fl-node-7clg8niua69s .fl-row-content-wrap { min-height: min(320px, 40vh) !important; }
+
+/* Tagline next to the logo: same typeface on every page */
+.site-description {
+  font-family: var(--scc-font) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--scc-muted) !important;
+}
+
+/* Contact form: soft fields like the sign-up form */
+.fl-contact-form input[type="text"],
+.fl-contact-form input[type="email"],
+.fl-contact-form input[type="tel"],
+.fl-contact-form textarea {
+  border: 1px solid #d8dee6 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fl-contact-form input:focus,
+.fl-contact-form textarea:focus {
+  border-color: var(--scc-blue) !important;
+  box-shadow: 0 0 0 4px rgba(31, 107, 168, 0.15) !important;
+  outline: none;
+}
+.fl-contact-form label { font-weight: 600; color: var(--scc-navy); }
+
+/* ---------- Phones / small tablets (builder breakpoint 768px) ---------- */
+@media (max-width: 768px) {
+  /* Mission band: stack logo above text instead of squeezing them side by side */
+  .fl-node-89a7em10j4bz .fl-col-group { display: block; }
+  .fl-node-89a7em10j4bz .fl-col-group .fl-col { float: none; width: 100% !important; }
+  /* Product tabs: the builder shows an accordion here, so hide the pill row */
+  .fl-tabs-labels { display: none !important; }
+}
