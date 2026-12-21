@@ -424,3 +424,142 @@ input:focus-visible {
     grid-column: 1 / -1;
   }
 }
+
+/* ======================================================================
+   Zeiss page: product video cards (MCS / MMS / CGS)
+   Horizontal card: video on the left, title and description on the right.
+   Original: a rotated blue strip with caption and video stacked (about 745px tall).
+   ====================================================================== */
+.fl-row:has(.rotate_head) .fl-row-content-wrap {
+  border: 1px solid var(--scc-line) !important;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--scc-shadow);
+  transition: box-shadow 0.3s ease;
+}
+.fl-row:has(.rotate_head) .fl-row-content-wrap:hover { box-shadow: var(--scc-shadow-hover); }
+
+.fl-row:has(.rotate_head) .fl-col-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "video head" "video text";
+  align-items: start;
+}
+/* flatten the builder's columns so the modules can sit directly in the grid */
+.fl-row:has(.rotate_head) .fl-col,
+.fl-row:has(.rotate_head) .fl-col-content { display: contents; }
+.fl-row:has(.rotate_head) .fl-module-separator { display: none; }
+
+/* title (was a rotated blue strip) */
+.fl-row:has(.rotate_head) .rotate_head {
+  grid-area: head;
+  background: none !important;
+  padding: 40px 40px 0 8px !important;
+  margin: 0 !important;
+}
+.fl-row:has(.rotate_head) .rotate_head .fl-heading {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--scc-navy) !important;
+}
+.fl-row:has(.rotate_head) .rotate_head .fl-heading::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--scc-blue);
+  margin-bottom: 16px;
+}
+.fl-row:has(.rotate_head) .rotate_head .fl-heading span {
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+  white-space: normal !important;
+  height: auto !important;
+  display: inline !important;
+  text-align: left !important;
+  color: var(--scc-navy) !important;
+  font-weight: 700 !important;
+}
+
+/* description */
+.fl-row:has(.rotate_head) .fl-module-rich-text.rot_inside {
+  grid-area: text;
+  padding: 14px 40px 36px 8px !important;
+  margin: 0 !important;
+}
+.fl-row:has(.rotate_head) .fl-module-rich-text.rot_inside .fl-module-content { margin: 0 !important; }
+.fl-row:has(.rotate_head) .fl-module-rich-text.rot_inside p {
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  color: var(--scc-muted) !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+/* video */
+.fl-row:has(.rotate_head) .fl-module-video.rot_inside {
+  grid-area: video;
+  padding: 24px !important;
+  margin: 0 !important;
+}
+.fl-row:has(.rotate_head) .fl-module-video .fl-module-content { margin: 0 !important; }
+.fl-row:has(.rotate_head) .fl-video {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(15, 30, 46, 0.35);
+  background: #000;
+}
+
+@media (max-width: 768px) {
+  .fl-row:has(.rotate_head) .fl-col-group {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "head" "video" "text";
+  }
+  .fl-row:has(.rotate_head) .rotate_head { padding: 28px 24px 0 24px !important; }
+  .fl-row:has(.rotate_head) .fl-module-video.rot_inside { padding: 20px 24px 8px !important; }
+  .fl-row:has(.rotate_head) .fl-module-rich-text.rot_inside { padding: 8px 24px 28px 24px !important; }
+}
+
+
+/* ======================================================================
+   Header: custom line icons before the three menu items
+   (inline SVG masks, so they follow the text colour and hover colour)
+   ====================================================================== */
+#header__navigation .primary-menu > li > a::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -4px;
+  background-color: currentColor;
+  -webkit-mask: var(--scc-nav-icon) center / contain no-repeat;
+  mask: var(--scc-nav-icon) center / contain no-repeat;
+  transition: transform 0.25s ease;
+}
+#header__navigation .primary-menu > li:nth-child(1) > a { --scc-nav-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.2%22/%3E%3Cpath d=%22M3 19.5c0-3.3 2.7-6 6-6s6 2.7 6 6%22/%3E%3Ccircle cx=%2217.2%22 cy=%229%22 r=%222.4%22/%3E%3Cpath d=%22M17 14c2.5.3 4.5 2.3 4.5 5.2%22/%3E%3C/svg%3E"); }
+#header__navigation .primary-menu > li:nth-child(2) > a { --scc-nav-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224%22 y=%224%22 width=%226.5%22 height=%226.5%22 rx=%221.6%22/%3E%3Crect x=%2213.5%22 y=%224%22 width=%226.5%22 height=%226.5%22 rx=%221.6%22/%3E%3Crect x=%224%22 y=%2213.5%22 width=%226.5%22 height=%226.5%22 rx=%221.6%22/%3E%3Crect x=%2213.5%22 y=%2213.5%22 width=%226.5%22 height=%226.5%22 rx=%221.6%22/%3E%3C/svg%3E"); }
+#header__navigation .primary-menu > li:nth-child(3) > a { --scc-nav-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.6 4.6a4.2 4.2 0 0 0-3.9 5.6L4.9 16a2 2 0 0 0 2.9 2.9l5.8-5.8a4.2 4.2 0 0 0 5.6-3.9l-2.7 2.7-2.4-.5-.5-2.4 2.7-2.7a4.2 4.2 0 0 0-1.7-.7z%22/%3E%3C/svg%3E"); }
+#header__navigation .primary-menu > li > a:hover::before { transform: translateY(-1px) scale(1.08); }
+
+/* ======================================================================
+   Privacy policy and other plain text pages: calmer headings
+   ====================================================================== */
+.entry-content :is(h2, h3, h4).wp-block-heading {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.3;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.entry-content :is(h3, h4).wp-block-heading { font-size: clamp(18px, 2vw, 22px); }
+.entry-content > .wp-block-heading:first-child { margin-top: 0; }

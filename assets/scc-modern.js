@@ -10,6 +10,11 @@
   var list = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function (el) {
     return !el.closest('header, .n2-ss-slider, [id^="n2-ss"], .formkit-form') && !el.querySelector('.formkit-form');
   });
+  // product video cards fade in as one unit instead of piece by piece
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.fl-row')).filter(function (r) {
+    return r.querySelector('.rotate_head');
+  });
+  list = list.filter(function (el) { return !cards.some(function (c) { return c.contains(el); }); }).concat(cards);
   // keep outermost matches only (avoid fading a block inside an already-fading block)
   list = list.filter(function (el) {
     return !list.some(function (o) { return o !== el && o.contains(el); });
