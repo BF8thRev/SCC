@@ -55,7 +55,22 @@ body :is(p, li) { line-height: 1.7; }
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
 }
-#site-header .header__inner { min-height: 76px; }
+#site-header .header__inner {
+  min-height: 64px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+#site-header .custom-logo,
+#site-header .custom-logo img {
+  max-height: 46px !important;
+  width: auto !important;
+}
+#site-header .site-description { font-size: 14px !important; }
+@media (max-width: 959px) {
+  #site-header .header__inner { min-height: 56px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+  #site-header .custom-logo,
+  #site-header .custom-logo img { max-height: 40px !important; }
+}
 #header__navigation .menu-item { border: 0 !important; }
 #header__navigation > div > ul > li > a,
 #header__navigation .primary-menu > li > a {
