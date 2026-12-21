@@ -384,3 +384,43 @@ input:focus-visible {
   /* Product tabs: the builder shows an accordion here, so hide the pill row */
   .fl-tabs-labels { display: none !important; }
 }
+
+/* ---------- Homepage sign-up form: wider card, paired fields ---------- */
+.formkit-form[data-sv-form="8164517"] {
+  max-width: min(960px, 100%) !important;
+}
+/* the card sits in a narrower content column: let it break out evenly on big screens */
+@media (min-width: 1100px) {
+  .formkit-form[data-sv-form="8164517"] {
+    max-width: none !important;
+    width: 960px;
+    margin-left: calc(50% - 480px) !important;
+    margin-right: 0 !important;
+  }
+}
+/* shorter photo so both halves end at about the same height */
+@media (min-width: 700px) {
+  .formkit-form[data-sv-form="8164517"] .formkit-image img {
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+@media (min-width: 700px) {
+  /* image/intro side narrower, form side wider */
+  .formkit-form[data-sv-form="8164517"] .formkit-column:first-child { padding-left: 48px; padding-right: 32px; }
+  .formkit-form[data-sv-form="8164517"] .formkit-column:first-child + .formkit-column { padding-left: 40px; padding-right: 48px; }
+  .formkit-form[data-sv-form="8164517"] > div:has(> .formkit-column) { grid-template-columns: 5fr 7fr !important; }
+
+  /* First/Last name share a row, Company/Phone share a row */
+  .formkit-form[data-sv-form="8164517"] .formkit-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+  .formkit-form[data-sv-form="8164517"] .formkit-fields > :nth-child(3),   /* email   */
+  .formkit-form[data-sv-form="8164517"] .formkit-fields > :nth-child(6),   /* address */
+  .formkit-form[data-sv-form="8164517"] .formkit-fields > :nth-child(n+7) { /* button  */
+    grid-column: 1 / -1;
+  }
+}
