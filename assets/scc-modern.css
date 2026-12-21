@@ -563,3 +563,6 @@ input:focus-visible {
 }
 .entry-content :is(h3, h4).wp-block-heading { font-size: clamp(18px, 2vw, 22px); }
 .entry-content > .wp-block-heading:first-child { margin-top: 0; }
+
+/* Text pages (Privacy Policy, Services...): room between the header and the first heading */
+.entry-content:has(> .wp-block-heading:first-child) { padding-top: clamp(40px, 6vw, 72px); }
