@@ -35,3 +35,34 @@
     io.observe(el);
   });
 })();
+
+/* Menu fix: the theme's click handler throws when the label text of a top-level item with a
+   submenu (About Us, Brands) is clicked, so the link was followed instead of opening the menu.
+   Clicking the label now does the same as clicking the little arrow next to it. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.primary-menu > li.menu-item-has-children > a');
+    if (!a || e.target.closest('svg')) return;      // arrow clicks already work
+    var arrow = a.querySelector('svg');
+    if (!arrow) return;
+    e.preventDefault();
+    e.stopPropagation();
+    arrow.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  }, true);
+})();
+
+/* Header: make the "Scientific Cell Company" text next to the logo a link to the home page too. */
+(function () {
+  function init() {
+    var logo = document.querySelector('.custom-logo-link');
+    var desc = document.querySelector('.site-description');
+    if (!logo || !desc || desc.querySelector('a') || desc.closest('a')) return;
+    var a = document.createElement('a');
+    a.href = logo.getAttribute('href');
+    a.className = 'scc-home-link';
+    a.setAttribute('aria-label', 'Scientific Cell Company, home');
+    while (desc.firstChild) a.appendChild(desc.firstChild);
+    desc.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
