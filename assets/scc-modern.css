@@ -281,3 +281,8 @@ input:focus-visible {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Homepage "Our Mission" band: tighter vertical spacing ---------- */
+.fl-node-89a7em10j4bz .fl-separator { border-top-width: 0 !important; height: 0 !important; margin: 0 !important; }
+.fl-node-89a7em10j4bz .fl-module { margin-top: 8px !important; margin-bottom: 8px !important; }
+.fl-node-89a7em10j4bz .fl-row-content-wrap { padding-top: 40px !important; padding-bottom: 40px !important; }
